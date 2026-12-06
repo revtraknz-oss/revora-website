@@ -1,96 +1,112 @@
 ---
 layout: layouts/base.njk
-title: Contact
-description: "Schedule a commercial assessment with Northform RGM Advisory. Most engagements start with a short, no-cost conversation about what's happening in your numbers."
+navKey: contact
 permalink: /contact/index.html
+eleventyComputed:
+  title: "{{ contact.seoTitle }}"
+  description: "{{ contact.seoDescription }}"
 ---
-
-<section class="shell hero">
-  <p class="eyebrow">Contact</p>
-  <h1 class="display" style="margin-top:26px; max-width:18ch;">Schedule an assessment.</h1>
-  <p class="lede hero__lede">Most engagements begin with a short, no-cost conversation about what&rsquo;s happening in your numbers. If we don&rsquo;t think we can move them, we&rsquo;ll say so.</p>
+<section class="article-hero on-navy">
+  <div class="wrap">
+    <span class="eyebrow">{{ contact.hero.eyebrow }}</span>
+    <h1>{{ contact.hero.heading }}</h1>
+    {% if contact.hero.lead %}<p class="lead">{{ contact.hero.lead }}</p>{% endif %}
+  </div>
 </section>
 
-<section class="section" style="padding-top:0;">
-  <div class="shell">
-    <div class="contact-grid">
+<section class="section">
+  <div class="wrap contact-grid">
 
-      <div>
-        <form name="assessment" method="POST" data-netlify="true" netlify-honeypot="company-website" action="/thanks/">
-          <input type="hidden" name="form-name" value="assessment">
-          <p class="visually-hidden">
-            <label>Leave this field empty <input name="company-website" tabindex="-1" autocomplete="off"></label>
-          </p>
+    <form action="https://formsubmit.co/{{ contact.form.sendTo or settings.email }}" method="POST">
+      <input type="hidden" name="_subject" value="{{ contact.form.subject }}">
+      <input type="hidden" name="_captcha" value="true">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
-          <div class="field">
-            <label for="name">Your name</label>
-            <input id="name" name="name" type="text" autocomplete="name" required>
-          </div>
-
-          <div class="field-row">
-            <div class="field">
-              <label for="company">Company</label>
-              <input id="company" name="company" type="text" autocomplete="organization" required>
-            </div>
-            <div class="field">
-              <label for="role">Role</label>
-              <input id="role" name="role" type="text" autocomplete="organization-title">
-            </div>
-          </div>
-
-          <div class="field-row">
-            <div class="field">
-              <label for="email">Email</label>
-              <input id="email" name="email" type="email" autocomplete="email" required>
-            </div>
-            <div class="field">
-              <label for="phone">Phone <span class="opt">optional</span></label>
-              <input id="phone" name="phone" type="tel" autocomplete="tel">
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="focus">Where&rsquo;s the pressure showing up?</label>
-            <select id="focus" name="focus">
-              <option value="Not sure yet">Not sure yet, that&rsquo;s fine</option>
-              <option value="Pricing">Pricing and pack architecture</option>
-              <option value="Trade investment">Trade investment and promotional ROI</option>
-              <option value="Portfolio and mix">Portfolio and range mix</option>
-              <option value="Trade terms">Customer terms and profitability</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="message">What&rsquo;s happening in your numbers?</label>
-            <textarea id="message" name="message" rows="6" placeholder="A sentence or two is plenty. Where the margin pressure is showing up, and what you&rsquo;ve already tried."></textarea>
-          </div>
-
-          <button class="btn btn--primary" type="submit">Send</button>
-          <p class="form-note">We reply within one working day. Nothing you send is shared with anyone.</p>
-        </form>
+      <div class="field-2">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required autocomplete="email">
+        </div>
       </div>
 
-      <aside class="contact-aside">
-        <h2 class="h3">Or go direct</h2>
-        <ul class="footer__list" style="margin-top:20px;">
-          <li><a href="tel:{{ site.phoneLink }}" class="contact-direct">{{ site.phone }}</a></li>
-          <li><a href="mailto:{{ site.email }}" class="contact-direct">{{ site.email }}</a></li>
-        </ul>
+      <div class="field-2">
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="property">Property Name <span class="opt">(optional)</span></label>
+          <input type="text" id="property" name="property_name">
+        </div>
+      </div>
 
-        <hr class="rule" style="margin:32px 0;">
+      <div class="field-2">
+        <div class="field">
+          <label for="role">Your Role</label>
+          <select id="role" name="role">
+            {% for o in contact.form.roles %}<option>{{ o }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="field">
+          <label for="ptype">Property Type</label>
+          <select id="ptype" name="property_type">
+            {% for o in contact.form.propertyTypes %}<option>{{ o }}</option>{% endfor %}
+          </select>
+        </div>
+      </div>
 
-        <h2 class="h3">What to expect</h2>
-        <ol class="expect">
-          <li><span>A 30-minute conversation about where margin pressure is showing up in your business.</span></li>
-          <li><span>An honest read on whether there is something worth pursuing, and roughly what it might be worth.</span></li>
-          <li><span>If it makes sense, a scoped proposal. If it doesn&rsquo;t, we&rsquo;ll tell you that instead.</span></li>
-        </ol>
+      <div class="field-2">
+        <div class="field">
+          <label for="challenge">Primary Challenge</label>
+          <select id="challenge" name="primary_challenge">
+            {% for o in contact.form.challenges %}<option>{{ o }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="field">
+          <label for="method">Preferred Contact Method</label>
+          <select id="method" name="preferred_contact">
+            <option>Email</option>
+            <option>Phone</option>
+          </select>
+        </div>
+      </div>
 
-        <hr class="rule" style="margin:32px 0;">
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required placeholder="{{ contact.form.messagePlaceholder }}"></textarea>
+      </div>
 
-        <p style="font-size:14.5px; color:var(--slate);">Northform works with New Zealand FMCG suppliers. If you are a retailer or sit outside grocery, get in touch anyway and we will tell you straight away whether we are the right fit.</p>
-      </aside>
+      <button type="submit" class="btn btn-primary">{{ contact.form.submitLabel or "Send Message" }}</button>
+    </form>
 
-    </div>
+    <aside class="contact-aside">
+      {% if settings.phone %}
+      <div class="item">
+        <span class="mono-label">Phone</span>
+        <a href="tel:{{ settings.phone | replace(' ', '') }}">{{ settings.phone }}</a>
+      </div>
+      {% endif %}
+      <div class="item">
+        <span class="mono-label">Email</span>
+        <a href="mailto:{{ settings.email }}">{{ settings.email }}</a>
+      </div>
+      {% if settings.location %}
+      <div class="item">
+        <span class="mono-label">Location</span>
+        <p>{{ settings.location }}</p>
+      </div>
+      {% endif %}
+      {% if contact.expectText %}
+      <div class="outcome">
+        <span class="label">{{ contact.expectTitle or "What to Expect" }}</span>
+        <p>{{ contact.expectText }}</p>
+      </div>
+      {% endif %}
+    </aside>
+
   </div>
 </section>

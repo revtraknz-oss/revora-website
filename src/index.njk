@@ -1,198 +1,101 @@
 ---
 layout: layouts/base.njk
-description: "Northform RGM Advisory helps New Zealand FMCG suppliers find the margin sitting inside their pricing, trade investment, portfolio mix and customer terms, then build the discipline that keeps it there."
+navKey: home
+permalink: /index.html
+eleventyComputed:
+  title: "{{ home.seoTitle }}"
+  description: "{{ home.seoDescription }}"
 ---
-
-<section class="shell hero hero--split">
-  <div class="hero__copy">
-    <p class="eyebrow">{{ home.hero.eyebrow }}</p>
-    <h1 class="display" style="margin-top:26px;">{{ home.hero.headline | highlightFigure | safe }}</h1>
-    <p class="lede hero__lede">{{ home.hero.lede }}</p>
-    <div class="btn-row hero__actions">
-      <a class="btn btn--primary" href="/contact/">Schedule an assessment</a>
-      <a class="btn btn--ghost" href="/services/">See where we find margin</a>
+<section class="hero on-navy">
+  <div class="wrap">
+    <span class="eyebrow">{{ home.hero.eyebrow }}</span>
+    <h1>{{ home.hero.heading }} <span class="accent">{{ home.hero.headingAccent }}</span></h1>
+    <p class="lead">{{ home.hero.lead }}</p>
+    <div class="hero-ctas">
+      <a href="/contact/" class="btn btn-cyan">{{ home.hero.primaryCta }}</a>
+      <a href="/services/" class="btn btn-ghost">{{ home.hero.secondaryCta }}</a>
     </div>
-    <p class="hero__note">{{ home.hero.note }}</p>
-  </div>
-  {% if home.hero.image %}
-  <figure class="hero__figure">
-    <img src="{{ home.hero.image }}"
-         {% if home.hero.image_small %}srcset="{{ home.hero.image_small }} 800w, {{ home.hero.image }} 1200w"
-         sizes="(max-width: 900px) 100vw, 42vw"{% endif %}
-         alt="{{ home.hero.image_alt }}" width="1200" height="1500" fetchpriority="high">
-  </figure>
-  {% endif %}
-</section>
-
-<div class="creds">
-  {% for c in home.credentials %}
-  <div>
-    <b class="figure">{{ c.figure }}</b>
-    <span>{{ c.caption }}</span>
-  </div>
-  {% endfor %}
-</div>
-
-<!-- ============================= MARGIN SQUEEZE ============================= -->
-<section class="section" id="context">
-  <div class="shell">
-    <div class="sec-head">
-      <div>
-        <p class="eyebrow">{{ home.context.eyebrow }}</p>
-        <h2 class="h2" style="margin-top:20px;">{{ home.context.heading }}</h2>
-      </div>
-      <div class="sec-head__side">
-        <p>{{ home.context.intro }}</p>
-      </div>
-    </div>
-
-    <div class="pressures">
-      {% for p in home.context.pressures %}
-      <div>
-        <p class="eyebrow">Pressure {{ "0" + (loop.index | string) }}</p>
-        <h3>{{ p.title }}</h3>
-        <p>{{ p.body }}</p>
-      </div>
-      {% endfor %}
-    </div>
-
-    <p class="caveat" style="margin-top:40px;">{{ home.context.closing }}</p>
   </div>
 </section>
 
-<!-- ============================== PRACTICES =============================== -->
-<section class="section section--sunk section--top" id="practices">
-  <div class="shell">
-    <div class="sec-head">
-      <div>
-        <p class="eyebrow">{{ home.practices.eyebrow }}</p>
-        <h2 class="h2" style="margin-top:20px;">{{ home.practices.heading }}</h2>
-      </div>
-      <div class="sec-head__side">
-        <p>{{ home.practices.intro }}</p>
-      </div>
-    </div>
-
-    {% for item in home.practices.items %}
-    <div class="practice">
-      <div class="practice__label">
-        <p class="eyebrow">{{ "0" + (loop.index | string) }} &middot; {{ item.label }}</p>
-        <h3 class="h3"><a class="practice__link" href="/services/#{{ item.anchor }}">{{ item.heading }}</a></h3>
-        <div class="practice__prize">
-          <b class="figure">{{ item.figure }}</b>
-          <span>{{ item.figure_caption }}</span>
-        </div>
-      </div>
-      <div class="practice__body">
-        <p class="problem">{{ item.problem }}</p>
-        <p class="method">{{ item.method }}</p>
-      </div>
-    </div>
+{% if home.stats and home.stats.length %}
+<div class="stat-strip">
+  <div class="wrap">
+    {% for s in home.stats %}
+    <div class="stat"><b>{{ s.value }}</b><span>{{ s.label }}</span></div>
     {% endfor %}
-
-    <p class="caveat">{{ home.practices.disclaimer }}</p>
   </div>
-</section>
+</div>
+{% endif %}
 
-<!-- ============================== HOW WE WORK ============================== -->
-<section class="section section--top" id="how">
-  <div class="shell">
-    <div class="sec-head">
-      <div>
-        <p class="eyebrow">{{ home.how.eyebrow }}</p>
-        <h2 class="h2" style="margin-top:20px;">{{ home.how.heading }}</h2>
-      </div>
-      <div class="sec-head__side">
-        <p>{{ home.how.intro }}</p>
-      </div>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">{{ home.why.eyebrow }}</span>
+      <h2>{{ home.why.heading }}</h2>
     </div>
-
-    <div class="steps">
-      {% for s in home.how.steps %}
-      <div>
-        <span class="num figure">Step {{ "0" + (loop.index | string) }}</span>
-        <h3>{{ s.title }}</h3>
-        <p>{{ s.body }}</p>
+    <div class="cols-3">
+      {% for item in home.why.items %}
+      <div class="why">
+        {% if item.icon %}<span class="tick">{{ item.icon }}</span>{% endif %}
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.text }}</p>
       </div>
       {% endfor %}
     </div>
   </div>
 </section>
 
-<!-- ============================= WHY NORTHFORM ============================= -->
-<section class="section section--sunk section--top" id="why">
-  <div class="shell">
-    <div class="sec-head">
-      <div>
-        <p class="eyebrow">{{ home.why.eyebrow }}</p>
-        <h2 class="h2" style="margin-top:20px;">{{ home.why.heading }}</h2>
-      </div>
-      <div class="sec-head__side">
-        <p>{{ home.why.intro }}</p>
-      </div>
+<section class="section mist">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">{{ home.servicesSection.eyebrow }}</span>
+      <h2>{{ home.servicesSection.heading }}</h2>
+      {% if home.servicesSection.intro %}<p>{{ home.servicesSection.intro }}</p>{% endif %}
     </div>
-
-    <div class="pillars">
-      {% for p in home.why.pillars %}
-      <div>
-        <h3>{{ p.title }}</h3>
-        <p>{{ p.body }}</p>
+    <div class="card-grid">
+      {% for svc in services.list %}
+      <div class="card">
+        <span class="code">{{ svc.code }}</span>
+        <h3>{{ svc.title }}</h3>
+        <p>{{ svc.summary }}</p>
+        <a class="more" href="/services/#{{ svc.anchor }}">Learn more</a>
       </div>
+      {% endfor %}
+      {% if home.servicesSection.promoTitle %}
+      <div class="card card-navy">
+        <h3>{{ home.servicesSection.promoTitle }}</h3>
+        <p>{{ home.servicesSection.promoText }}</p>
+        <a class="more" href="/contact/">{{ home.servicesSection.promoLink or "Get in touch" }}</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% if home.blogSection.show and collections.posts.length %}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">{{ home.blogSection.eyebrow }}</span>
+      <h2>{{ home.blogSection.heading }}</h2>
+    </div>
+    <div class="card-grid">
+      {% for post in collections.posts | limit(home.blogSection.count or 3) %}
+      <article class="post-card">
+        <div class="band"></div>
+        <div class="body">
+          <span class="tag">{{ post.data.category }}</span>
+          <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+          <p>{{ post.data.excerpt }}</p>
+          <div class="meta">{{ post.date | postDate }} · {{ post.templateContent | readingTime }}</div>
+        </div>
+      </article>
       {% endfor %}
     </div>
   </div>
 </section>
+{% endif %}
 
-<!-- ================================ INSIGHTS =============================== -->
-<section class="section section--top" id="insights">
-  <div class="shell">
-    <div class="sec-head">
-      <div>
-        <p class="eyebrow">{{ home.insights.eyebrow }}</p>
-        <h2 class="h2" style="margin-top:20px;">{{ home.insights.heading }}</h2>
-      </div>
-      <div class="sec-head__side">
-        <p>{{ home.insights.intro }}</p>
-      </div>
-    </div>
-
-    <div class="posts">
-      {% for post in collections.posts | reverse %}
-        {% if loop.index <= 3 %}
-        <a class="post-row" href="{{ post.url }}">
-          <div class="post-row__meta">
-            <b>{{ post.data.category }}</b>
-            <time datetime="{{ post.data.date | isoDate }}">{{ post.data.date | displayDate }}</time>
-          </div>
-          <div>
-            <h3>{{ post.data.title }}</h3>
-            <p>{{ post.data.excerpt }}</p>
-          </div>
-          <span class="post-row__arrow" aria-hidden="true">&rarr;</span>
-        </a>
-        {% endif %}
-      {% endfor %}
-    </div>
-
-    <p style="margin-top:32px;"><a class="textlink" href="/insights/">All insights</a></p>
-  </div>
-</section>
-
-<!-- =============================== START HERE ============================== -->
-<section class="section section--top" id="start">
-  <div class="shell">
-    <div class="starthere">
-      <p class="eyebrow eyebrow--pine">{{ home.start.eyebrow }}</p>
-      <h2 class="h2" style="margin-top:18px;">{{ home.start.heading }}</h2>
-      <p>{{ home.start.body }}</p>
-      <div class="btn-row">
-        <a class="btn btn--primary" href="/contact/">{{ home.start.cta }}</a>
-        <a class="btn btn--ghost" href="tel:{{ site.phoneLink }}">{{ site.phone }}</a>
-      </div>
-      <div class="contact-lines">
-        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-        <a href="tel:{{ site.phoneLink }}">{{ site.phone }}</a>
-      </div>
-    </div>
-  </div>
-</section>
+{% set cta = home.cta %}
+{% include "cta-band.njk" %}

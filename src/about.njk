@@ -1,39 +1,64 @@
 ---
 layout: layouts/base.njk
-title: About
-description: "Northform RGM Advisory works with New Zealand FMCG suppliers on the commercial decisions that actually move margin: pricing, trade investment, portfolio strategy and customer terms."
+navKey: about
 permalink: /about/index.html
+eleventyComputed:
+  title: "{{ about.seoTitle }}"
+  description: "{{ about.seoDescription }}"
 ---
-
-<section class="shell hero">
-  <p class="eyebrow">{{ about.eyebrow }}</p>
-  <h1 class="display" style="margin-top:26px; max-width:20ch;">{{ about.headline }}</h1>
-  <p class="lede hero__lede">{{ about.lede }}</p>
+<section class="article-hero on-navy">
+  <div class="wrap">
+    <span class="eyebrow">{{ about.hero.eyebrow }}</span>
+    <h1>{{ about.hero.heading }}</h1>
+  </div>
 </section>
 
-<div class="creds">
-  {% for c in about.credentials %}
-  <div>
-    <b class="figure">{{ c.figure }}</b>
-    <span>{{ c.caption }}</span>
-  </div>
-  {% endfor %}
-</div>
-
 <section class="section">
-  <div class="shell shell--narrow">
-    <div class="prose mt-0">
-      {{ about.body | markdown | safe }}
+  <div class="wrap narrow">
+    {% for block in about.story %}
+    <div {% if not loop.first %}style="margin-top:56px;"{% endif %}>
+      {% if block.eyebrow %}<span class="eyebrow">{{ block.eyebrow }}</span>{% endif %}
+      <h2>{{ block.heading }}</h2>
+      <div class="prose">{{ block.body | md | safe }}</div>
     </div>
+    {% endfor %}
+  </div>
+</section>
 
-    <div class="starthere" style="margin-top:56px;">
-      <p class="eyebrow eyebrow--pine">Start here</p>
-      <h2 class="h2" style="margin-top:18px;">{{ about.start.heading }}</h2>
-      <p>{{ about.start.body }}</p>
-      <div class="btn-row">
-        <a class="btn btn--primary" href="/contact/">Schedule an assessment</a>
-        <a class="btn btn--ghost" href="/#practices">See where we find margin</a>
+{% if about.whyUs.items and about.whyUs.items.length %}
+<section class="section mist">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">{{ about.whyUs.eyebrow }}</span>
+      <h2>{{ about.whyUs.heading }}</h2>
+    </div>
+    <div class="card-grid">
+      {% for item in about.whyUs.items %}
+      <div class="card">
+        <span class="code">{{ "0" if loop.index < 10 }}{{ loop.index }}</span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if about.leadership.show %}
+<section class="section">
+  <div class="wrap narrow">
+    <span class="eyebrow">{{ about.leadership.eyebrow }}</span>
+    <div class="leader {% if not about.leadership.photo %}no-photo{% endif %}">
+      {% if about.leadership.photo %}<img src="{{ about.leadership.photo }}" alt="{{ about.leadership.name }}">{% endif %}
+      <div>
+        <h2>{{ about.leadership.name }}{% if about.leadership.role %} — {{ about.leadership.role }}{% endif %}</h2>
+        <div class="prose">{{ about.leadership.bio | md | safe }}</div>
       </div>
     </div>
   </div>
 </section>
+{% endif %}
+
+{% set cta = about.cta %}
+{% include "cta-band.njk" %}
