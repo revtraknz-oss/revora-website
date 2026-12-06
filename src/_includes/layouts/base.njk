@@ -1,84 +1,61 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-NZ">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ title }} | Revtrak Consulting</title>
-<meta name="description" content="{{ description }}">
-<link rel="icon" type="image/png" href="/assets/rt-mark.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css">
-<script>
-  // Send Netlify Identity invite / recovery links to the admin panel,
-  // with the token intact, so the "set your password" screen appears.
-  (function () {
-    var h = window.location.hash;
-    if (/(invite_token|recovery_token|confirmation_token|email_change_token)=/.test(h)) {
-      window.location.replace("/admin/" + h.replace(/^#\/?/, "#"));
-    }
-  })();
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <script>
+    // Netlify Identity emails (invite, password reset, email confirmation) link to the
+    // site root with a token in the URL hash. The login widget only loads on /admin/,
+    // so forward those links there instead of loading it on every public page.
+    (function () {
+      var hash = window.location.hash;
+      if (/(invite|recovery|confirmation|email_change)_token=/.test(hash)) {
+        window.location.replace("/admin/" + hash);
+      }
+    })();
+  </script>
+
+  <title>{% if title %}{{ title }} | {{ site.name }}{% else %}{{ site.fullName }} | {{ site.tagline }}{% endif %}</title>
+  <meta name="description" content="{{ description | default('Northform RGM Advisory helps New Zealand FMCG suppliers strengthen pricing strategy, optimise trade investment and build the commercial discipline that protects margin.') }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.fullName }}">
+  <meta property="og:title" content="{% if title %}{{ title }} | {{ site.name }}{% else %}{{ site.fullName }}{% endif %}">
+  <meta property="og:description" content="{{ description | default('Revenue growth management advisory for New Zealand FMCG suppliers.') }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/northform.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "{{ site.fullName }}",
+    "description": "Revenue growth management advisory for New Zealand FMCG suppliers.",
+    "url": "{{ site.url }}",
+    "email": "{{ site.email }}",
+    "telephone": "{{ site.phoneLink }}",
+    "areaServed": { "@type": "Country", "name": "New Zealand" },
+    "knowsAbout": ["Revenue growth management", "Pricing strategy", "Trade investment", "Portfolio and mix management", "Trade terms"]
+  }
+  </script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="wrap nav">
-    <a class="brand" href="/">
-      <img src="/assets/rt-mark.png" alt="Revtrak Consulting logo">
-      <span class="brand-name">{{ settings.brandName }}<small>{{ settings.brandTagline }}</small></span>
-    </a>
-    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
-    <ul class="nav-links">
-      <li><a href="/" {% if navKey == 'home' %}class="active"{% endif %}>Home</a></li>
-      <li><a href="/services/" {% if navKey == 'services' %}class="active"{% endif %}>Services</a></li>
-      <li><a href="/case-studies/" {% if navKey == 'cases' %}class="active"{% endif %}>Case Studies</a></li>
-      <li><a href="/blog/" {% if navKey == 'blog' %}class="active"{% endif %}>Insights</a></li>
-      <li><a href="/about/" {% if navKey == 'about' %}class="active"{% endif %}>About</a></li>
-      <li><a href="/contact/" class="btn btn-primary">{{ settings.navCtaLabel }}</a></li>
-    </ul>
-  </div>
-</header>
+  {% include "partials/header.njk" %}
 
-{{ content | safe }}
+  <main id="main">
+    {{ content | safe }}
+  </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <a class="brand" href="/">
-          <img src="/assets/rt-mark.png" alt="Revtrak Consulting logo" style="width:36px;">
-          <span class="brand-name">{{ settings.brandName }}<small>{{ settings.brandTagline }}</small></span>
-        </a>
-        <p class="footer-blurb">{{ settings.footerBlurb }}</p>
-      </div>
-      <div>
-        <h4>Site</h4>
-        <ul>
-          <li><a href="/services/">Services</a></li>
-          <li><a href="/case-studies/">Case Studies</a></li>
-          <li><a href="/blog/">Insights</a></li>
-          <li><a href="/about/">About</a></li>
-          <li><a href="/contact/">Contact</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="mailto:{{ settings.email }}">{{ settings.email }}</a></li>
-          {% if settings.phone %}<li><a href="tel:{{ settings.phone | replace(' ', '') }}">{{ settings.phone }}</a></li>{% endif %}
-          {% if settings.location %}<li>{{ settings.location }}</li>{% endif %}
-          {% if settings.linkedin %}<li><a href="{{ settings.linkedin }}" rel="noopener">LinkedIn</a></li>{% endif %}
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>{{ settings.copyright }}</span>
-      <span>{{ settings.footerDomain }}</span>
-    </div>
-  </div>
-</footer>
-
+  {% include "partials/footer.njk" %}
 </body>
 </html>

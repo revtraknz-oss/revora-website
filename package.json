@@ -1,13 +1,14 @@
 {
-  "name": "revtrak-site",
-  "version": "1.1.0",
+  "name": "northform",
+  "version": "1.0.0",
   "private": true,
+  "description": "Northform RGM Advisory — northform.co.nz",
   "scripts": {
-    "start": "eleventy --serve",
-    "build": "eleventy"
+    "dev": "eleventy --serve",
+    "build": "eleventy",
+    "clean": "node -e \"require('fs').rmSync('_site',{recursive:true,force:true})\""
   },
   "devDependencies": {
-    "@11ty/eleventy": "^2.0.1",
-    "markdown-it": "^14.1.0"
+    "@11ty/eleventy": "^3.0.0"
   }
 }

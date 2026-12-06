@@ -1,23 +1,32 @@
 ---
 layout: layouts/base.njk
-navKey: blog
 ---
-<section class="article-hero on-navy">
-  <div class="wrap">
-    <span class="eyebrow">{{ category }}</span>
-    <h1>{{ title }}</h1>
-    <div class="meta">{{ page.date | postDate }} · {{ content | readingTime }} · {{ author or "Ali Mehdi" }}</div>
-  </div>
-</section>
-
 <article class="article">
-  {% if image %}<img class="hero-img" src="{{ image }}" alt="{{ imageAlt or title }}">{% endif %}
+  <div class="shell shell--narrow">
+    <header class="article__head">
+      <div class="article__meta">
+        <b>{{ category }}</b>
+        <time datetime="{{ date | isoDate }}">{{ date | displayDate }}</time>
+      </div>
+      <h1>{{ title }}</h1>
+    </header>
 
-  {{ content | safe }}
-
-  <div class="cta-inline on-navy">
-    <h3>{{ ctaHeading or "Want this thinking applied to your property?" }}</h3>
-    <p>{{ ctaText or "We work with AU/NZ hotel owners and operators to turn analysis into measurable RevPAR and NOI improvement." }}</p>
-    <a href="/contact/" class="btn btn-cyan">{{ ctaButton or "Get in Touch" }}</a>
+    <div class="prose">
+      {{ content | safe }}
+    </div>
   </div>
 </article>
+
+<section class="section section--top">
+  <div class="shell shell--narrow">
+    <div class="starthere">
+      <p class="eyebrow eyebrow--pine">Start here</p>
+      <h2 class="h2" style="margin-top:18px;">Not sure where the margin opportunity sits? That&rsquo;s a normal place to start.</h2>
+      <p>Most engagements begin with a short, no-cost conversation about what&rsquo;s happening in your numbers. If we don&rsquo;t think we can move them, we&rsquo;ll say so.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/contact/">Schedule an assessment</a>
+        <a class="btn btn--ghost" href="/insights/">More insights</a>
+      </div>
+    </div>
+  </div>
+</section>
